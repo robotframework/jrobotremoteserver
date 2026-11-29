@@ -101,5 +101,7 @@ jobs:
 
     - name: Create GitHub Release
       if: github.event_name == 'workflow_dispatch' # Only create GitHub release on manual trigger where real version is updated
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       run: |
         gh release create v${{ needs.calculate_version.outputs.version }} --title "Release ${{ needs.calculate_version.outputs.version }}" --generate-notes
