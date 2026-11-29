@@ -1,0 +1,14 @@
+{
+  "scripts": {
+    "calculate-version": "commit-and-tag-version --bumpFiles pom.xml"
+  },
+  "dependencies": {
+    "commit-and-tag-version": "^13.5.0"
+  },
+  "commit-and-tag-version": {
+    "skip": {
+      "commit": true,
+      "tag": true
+    }
+  }
+}
